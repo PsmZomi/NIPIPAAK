@@ -337,7 +337,7 @@ export default function CreatePost() {
                                 >
                                     <option value="blog">Blogs/Articles</option>
                                     <option value="news">News Update</option>
-                                    <option value="song">Laa</option>
+                                    <option value="song">Media</option>
                                 </select>
                             </div>
                         </div>

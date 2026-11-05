@@ -220,22 +220,22 @@ export default function Media() {
     const displayDate = detailMeta?.date || item.date
 
     return (
-      <main className="pt-[24px] sm:pt-[72px] lg:pt-[105px]">
+      <main className="pt-[50px] sm:pt-[72px] lg:pt-[105px]">
         {/* Media content — embedded video/link when present, lyrics for legacy entries */}
-        <article className={`mx-auto px-5 lg:px-0 py-4 lg:py-5 ${item.link ? 'max-w-5xl' : 'max-w-2xl'}`}>
+        <article className={`mx-auto px-5 lg:px-0 py-2 lg:py-5 ${item.link ? 'max-w-6xl' : 'max-w-2xl'}`}>
           {item.link ? (
             <>
+              <h1
+                className="mb-4 text-md lg:text-3xl font-bold leading-tight text-ink text-center"
+                style={{ fontFamily: "'Playfair Display', serif", letterSpacing: '-0.01em' }}
+              >
+                {displayTitle}
+              </h1>
               <MediaEmbed
                 link={item.link}
                 title={displayTitle}
                 className="rounded-lg overflow-hidden shadow-lg border border-gray-200"
               />
-              <h1
-                className="mt-6 text-md lg:text-3xl font-bold leading-tight text-ink"
-                style={{ fontFamily: "'Playfair Display', serif", letterSpacing: '-0.01em' }}
-              >
-                {displayTitle}
-              </h1>
               {item.caption ? (
                 <p className="mt-3 text-gray-700 leading-relaxed whitespace-pre-line">
                   {item.caption}
@@ -410,7 +410,7 @@ export default function Media() {
   })
 
   return (
-    <main className="pt-[64px] sm:pt-[72px] lg:pt-[89px] min-h-screen bg-gray-50">
+    <main className="pt-[92px] sm:pt-[72px] lg:pt-[89px] min-h-screen bg-gray-50">
 
       {/* Page header */}
       <div className="bg-gradient-to-br from-green-900 to-black text-white py-6 lg:py-10">
