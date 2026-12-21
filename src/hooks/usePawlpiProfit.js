@@ -92,21 +92,18 @@ export function usePawlpiProfit({ canEdit = false } = {}) {
   const addEntry = useCallback(
     ({ year, title, amount }) => {
       const y = Number(year);
-      patchEntries((prev) => {
-        if (prev.some((e) => Number(e.year) === y)) return prev;
-        return [
-          ...prev,
-          {
-            id: newId(),
-            year: y,
-            title: String(title || "").trim(),
-            amount: parseAmount(amount),
-            published: false,
-            createdAt: null,
-            publishedAt: null,
-          },
-        ];
-      });
+      patchEntries((prev) => [
+        ...prev,
+        {
+          id: newId(),
+          year: y,
+          title: String(title || "").trim(),
+          amount: parseAmount(amount),
+          published: false,
+          createdAt: null,
+          publishedAt: null,
+        },
+      ]);
     },
     [patchEntries],
   );

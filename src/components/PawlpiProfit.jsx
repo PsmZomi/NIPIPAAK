@@ -1,14 +1,12 @@
 import { useMemo, useState } from "react";
 import { usePawlpiProfit } from "../hooks/usePawlpiProfit";
 import PawlpiProfitChart from "./PawlpiProfitChart";
-import PawlpiSelect from "./PawlpiSelect";
 import { formatTotal, profitYears } from "../utils/pawlpiHelpers";
 
 export default function PawlpiProfit({ canEdit = false, years }) {
   const availableYears = years ?? profitYears();
   const {
     ready,
-    entries,
     publishedEntries,
     draftEntries,
     saveError,
@@ -19,35 +17,31 @@ export default function PawlpiProfit({ canEdit = false, years }) {
     deleteEntry,
   } = usePawlpiProfit({ canEdit });
 
-  const [formYear, setFormYear] = useState(() => availableYears[0] ?? 2023);
+  const [formYear, setFormYear] = useState(() =>
+    String(availableYears[0] ?? 2023),
+  );
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [editId, setEditId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [editAmount, setEditAmount] = useState("");
 
-  const yearsWithoutEntry = useMemo(
-    () => availableYears.filter((y) => !entries.some((e) => Number(e.year) === y)),
-    [availableYears, entries],
-  );
-
   const visibleEntries = useMemo(() => {
     const list = canEdit
       ? [...draftEntries, ...publishedEntries]
       : publishedEntries;
-    return list
-      .filter((e) => availableYears.includes(Number(e.year)))
-      .sort((a, b) => Number(b.year) - Number(a.year));
-  }, [canEdit, draftEntries, publishedEntries, availableYears]);
+    return [...list].sort((a, b) => Number(b.year) - Number(a.year));
+  }, [canEdit, draftEntries, publishedEntries]);
 
   function handleAdd(e) {
     e.preventDefault();
-    if (!canEdit || !title.trim() || !amount.trim() || !formYear) return;
-    addEntry({ year: formYear, title: title.trim(), amount });
+    const year = Number(formYear);
+    if (!canEdit || !title.trim() || !amount.trim() || !Number.isInteger(year)) {
+      return;
+    }
+    addEntry({ year, title: title.trim(), amount });
     setTitle("");
     setAmount("");
-    const next = yearsWithoutEntry.filter((y) => y !== formYear);
-    if (next.length) setFormYear(next[0]);
   }
 
   function startEdit(entry) {
@@ -69,19 +63,6 @@ export default function PawlpiProfit({ canEdit = false, years }) {
     setEditAmount("");
   }
 
-  if (availableYears.length === 0) {
-    return (
-      <section className="w-full mb-4 lg:mb-6 pt-4">
-        <h2
-          className="text-xl sm:text-2xl font-bold text-ink mb-"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
-          Pawlpi Business Profit
-        </h2>
-      </section>
-    );
-  }
-
   return (
     <section className="w-full mb-8 lg:mb-12">
       <div className="mb-2 pt-4 text-center sm:text-left">
@@ -99,7 +80,7 @@ export default function PawlpiProfit({ canEdit = false, years }) {
         </p>
       ) : (
         <>
-          {canEdit && yearsWithoutEntry.length > 0 ? (
+          {canEdit ? (
             <form
               onSubmit={handleAdd}
               className="mb-5 p-4 sm:p-5 rounded-xl bg-paper border border-zinc-200"
@@ -108,14 +89,16 @@ export default function PawlpiProfit({ canEdit = false, years }) {
                 Add profit
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-2 sm:mb-3">
-                <PawlpiSelect
+                <input
+                  type="number"
+                  min="1900"
+                  max="2999"
+                  step="1"
                   value={formYear}
-                  onChange={(y) => setFormYear(Number(y))}
-                  ariaLabel="Profit year"
-                  options={yearsWithoutEntry.map((y) => ({
-                    value: y,
-                    label: String(y),
-                  }))}
+                  onChange={(e) => setFormYear(e.target.value)}
+                  placeholder="Year"
+                  aria-label="Profit year"
+                  className="bg-paper border border-zinc-100 rounded-lg px-3 py-2.5 text-sm tabular-nums outline-none focus:border-green-400"
                 />
                 <input
                   type="text"
