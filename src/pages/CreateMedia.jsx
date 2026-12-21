@@ -14,9 +14,22 @@ import MediaEmbed from '../components/MediaEmbed';
 import { parseMediaLink, fetchMediaMeta } from '../utils/mediaLink';
 
 export default function CreateMedia() {
+    const { id } = useParams();
+    return (
+        <main className="min-h-screen pt-[130px] lg:pt-[115px] bg-gray-50 pb-20">
+            <div className="max-w-4xl mx-auto px-5">
+                <h1 className="text-4xl font-bold mb-8 font-display">
+                    {id ? 'Edit Media' : 'Add Media'}
+                </h1>
+                <MediaForm editId={id} />
+            </div>
+        </main>
+    );
+}
+
+export function MediaForm({ editId }) {
     const { user } = useAuth();
     const navigate = useNavigate();
-    const { id: editId } = useParams();
     const isEdit = Boolean(editId);
 
     const [link, setLink] = useState('');
@@ -115,9 +128,7 @@ export default function CreateMedia() {
 
     if (loadingDoc) {
         return (
-            <main className="min-h-screen pt-[130px] lg:pt-[115px] bg-gray-50 pb-20 flex items-center justify-center">
-                <p className="font-mono text-sm text-muted">Loading…</p>
-            </main>
+            <p className="font-mono text-sm text-muted">Loading…</p>
         );
     }
 
@@ -189,31 +200,19 @@ export default function CreateMedia() {
     };
 
     return (
-        <main className="min-h-screen pt-[130px] lg:pt-[115px] bg-gray-50 pb-20">
-            <div className="max-w-4xl mx-auto px-5">
-                <h1
-                    className="text-4xl font-bold mb-8"
-                    style={{ fontFamily: "'Playfair Display', serif" }}
-                >
-                    {isEdit ? 'Edit Media' : 'Add Media'}
-                </h1>
-
-                {error && (
-                    <div className="bg-red-50 text-red-600 p-4 rounded-lg mb-6">
-                        {error}
-                    </div>
-                )}
-
-                <form
-                    onSubmit={handleSubmit}
-                    className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-6"
-                >
+        <form
+            onSubmit={handleSubmit}
+            className="p-2 sm:p-8 flex flex-col gap-6"
+        >
+                    {error && <p role="alert" className="text-red-700">{error}</p>}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Link (required)
+                        <label htmlFor="media-link" className="block text-sm font-medium text-gray-700 mb-2">
+                            YouTube URL or other media link (required)
                         </label>
                         <input
+                            id="media-link"
                             type="url"
+                            required
                             value={link}
                             onChange={(e) => handleLinkChange(e.target.value)}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"
@@ -225,8 +224,8 @@ export default function CreateMedia() {
                             </p>
                         ) : (
                             <p className="mt-2 text-xs text-gray-400">
-                                Paste a YouTube, Facebook, Vimeo, or any other link.
-                                The title is taken from the link.
+                                Paste a Your link.
+                                The title is taken from the video link.
                             </p>
                         )}
                     </div>
@@ -277,7 +276,7 @@ export default function CreateMedia() {
                     <div className="pt-4 border-t border-gray-100 flex justify-end">
                         <button
                             type="submit"
-                            disabled={loading || !parsed}
+                            disabled={loading || titleLoading || !parsed}
                             className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                             {loading
@@ -289,8 +288,6 @@ export default function CreateMedia() {
                                   : 'Publish Media'}
                         </button>
                     </div>
-                </form>
-            </div>
-        </main>
+        </form>
     );
 }

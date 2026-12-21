@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import ReactQuill from 'react-quill';
+import { MediaForm } from './CreateMedia';
 import 'react-quill/dist/quill.snow.css';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../firebase';
@@ -314,34 +315,35 @@ export default function CreatePost() {
                     {isEdit ? 'Edit & Save' : 'Create & Publish'}
                 </h1>
 
-                {error && (
-                    <div className="bg-red-50 text-red-600 p-4 rounded-lg mb-6">
-                        {error}
+                {!isEdit && (
+                    <div className="p-2 mb-2 md:w-1/2">
+                        <label htmlFor="publish-as" className="block text-sm font-medium text-gray-700 mb-2">
+                            Publish As
+                        </label>
+                        <select
+                            id="publish-as"
+                            value={type}
+                            disabled={loading}
+                            onChange={(e) => {
+                                setError('');
+                                setType(e.target.value);
+                            }}
+                            className="w-full min-h-11 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                        >
+                            <option value="blog">Blogs/Articles</option>
+                            <option value="news">News Update</option>
+                            {/* <option value="song">Song</option> */}
+                            <option value="media">Media</option>
+                        </select>
                     </div>
                 )}
 
+                {type === 'media' ? <MediaForm /> : (
                 <form
                     onSubmit={handleSubmit}
-                    className=" p-2 rounded-2xl shadow-sm flex flex-col gap-6"
+                    className="p-2 rounded-2xl shadow-sm flex flex-col gap-6"
                 >
-                    {!isEdit ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-2">
-                                    Publish As
-                                </label>
-                                <select
-                                    value={type}
-                                    onChange={(e) => setType(e.target.value)}
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-                                >
-                                    <option value="blog">Blogs/Articles</option>
-                                    <option value="news">News Update</option>
-                                    <option value="song">Media</option>
-                                </select>
-                            </div>
-                        </div>
-                    ) : null}
+                    {error && <p role="alert" className="text-red-700">{error}</p>}
 
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -446,6 +448,7 @@ export default function CreatePost() {
                         </button>
                     </div>
                 </form>
+                )}
             </div>
         </main>
     );
