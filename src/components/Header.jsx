@@ -119,9 +119,9 @@ import { auth } from "../firebase";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "News", to: "/news" },
-  { label: "Media", to: "/media" },
+ 
   { label: "Blog", to: "/blog" },
-  
+   { label: "Media", to: "/media" },
   { label: "Gallery", to: "/gallery" },
   { label: "Contact", to: "/contact" },
 ];
