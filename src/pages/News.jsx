@@ -36,16 +36,16 @@ export default function NewsPage() {
   const allPosts = [...dbNews, ...staticPosts]
 
   return (
-    <main className="pt-[64px] sm:pt-[72px] lg:pt-[89px] bg-paper min-h-screen">
+    <main className="pt-[64px] sm:pt-[72px] lg:pt-[89px] pb-24 lg:pb-12 bg-paper min-h-screen">
 
       {/* Hero */}
-      <div className="border-b border-zinc-200 py-16 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center gap-6 relative z-10">
+      <div className="border-b border-zinc-200 pt-4 pb-4 sm:py-10 lg:py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-4 sm:gap-6 relative z-10">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-emerald-500 mb-4">
+            <p className="text-xs uppercase tracking-[0.3em] text-emerald-500 mb-2 sm:mb-4">
               Latest Updates
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
               News & Stories
             </h1>
           </div>
@@ -72,8 +72,8 @@ export default function NewsPage() {
       </div>
 
       {/* News Grid */}
-      <section className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8 lg:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-10">
           {allPosts.map((post, i) => (
             <PostCard key={post.id} post={post} index={i % 6} />
           ))}

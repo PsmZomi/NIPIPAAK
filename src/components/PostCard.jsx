@@ -9,14 +9,8 @@ export default function PostCard({ post, index }) {
       {/* 1. THE "SPINE" EFFECT (The left border makes it look like a book) */}
       
       <div className="p-2 flex flex-col h-full">
-        {/* 2. THE TOP MARGIN (Library Card Header) */}
-        <div className="flex justify-between items-start border-b-2 border-zinc-100 pb-4 mb-6">
-          <div className="space-y-1">
-          </div>
-        </div>
-
-        {/* 3. THE BOOK COVER (Image) */}
-        <div className="aspect-[16/10] overflow-hidden rounded-sm mb-6 grayscale-[0.6] group-hover:grayscale-0 transition-all duration-700">
+        {/* Book cover */}
+        <div className="aspect-[16/10] overflow-hidden rounded-sm mb-3 sm:mb-6 grayscale-[0.6] group-hover:grayscale-0 transition-all duration-700">
           {post.image ? (
             <img 
               src={post.image} 
@@ -31,12 +25,11 @@ export default function PostCard({ post, index }) {
         </div>
 
         {/* 4. THE ENTRY TITLE */}
-        <h3 className="font-serif text-2xl italic leading-tight mb-4 group-hover:text-green-300 transition-colors">
+        <h3 className="font-serif text-xl sm:text-2xl italic leading-tight mb-3 sm:mb-4 group-hover:text-green-300 transition-colors">
           {post.title}
         </h3>
 
-        {/* 5. THE CHECKOUT TABLE (Lai Gelh & Date) */}
-        <div className="mt-8 border-t border-zinc-100 pt-4">
+        <div className="mt-3 sm:mt-8 border-t border-zinc-100 pt-3 sm:pt-4">
           <table className="w-full font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
             <thead>
               <tr className="text-left opacity-50 border-b border-zinc-50">
